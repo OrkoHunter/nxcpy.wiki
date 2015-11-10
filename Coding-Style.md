@@ -41,6 +41,19 @@ Even if you don't follow, give it a read. It's entertaining.
  * `tmp` and `i` _should_ be used at there obvious places.
 
 * Typedefs
+ * ...umm, Never use them
 
+* Functions
+ * No. of local variables should not exceed 5-10
+ * Use `goto`s and do centralization of functions
 
+* Comments
+ * Explain _WHAT_ not _HOW_. Avoid over commenting
+ * Avoid commenting inside a function. Comment on top with _WHAT_ and _WHY_
+ * `/*` is preferred, not the C99 style `//`
  
+* Macros
+ * Capitalized
+ * Function resembling macros can be in small case
+ * Macros with multiple statements should be enclosed in a do - while block
+ * Use `\` to continue macro definition across several lines
