@@ -1,0 +1,1 @@
+For writing code in C language, we follow Linux Kernel's coding convention : https://www.kernel.org/doc/Documentation/CodingStyle
