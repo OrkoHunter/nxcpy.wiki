@@ -10,3 +10,38 @@ As of this day, `nxcpy` is nothing but a motivation and encouragement to create 
 ## ..okay, but why?
 
 Because speed is the only thing that matters? Probably no. It's about speed but it's also about efficient memory management and support for keep using Python and make full use of its flexibility with C, C++ and FORTRAN code. But why re-writing the algorithms and not use already written ones? This is because none of them is written *for* NetworkX. They are all independent ones. Let's write something especially for NetworkX !
+
+## How?
+```python
+In [1]: import networkx as nx
+
+In [2]: import nxcpy as nxc
+
+In [3]: G = nx.path_graph(10**6)
+
+In [4]: nx.is_connected(G)
+Out[4]: True
+
+In [5]: %%timeit
+   ...: nx.is_connected(G)
+   ...:
+1 loops, best of 3: 889 ms per loop
+
+In [6]: nxc.is_connected(G)
+Out[6]: True
+
+In [7]: %%timeit
+   ...: nxc.is_connected(G)
+   ...:
+???
+```
+
+#### The workflow
+* `>>> nxc.is_connected(G)`
+* This line passes the `nx.Graph` object into the python function `is_connected` in `nxcpy/components/connected.py`.
+* This function passes the `G.adjacency_iter()` into the function `is_connected` in `nxcpy/components/_connected.pyx`.
+* It then creates an array of `struct` containing the node attributes required for running BFS over a graph. And then it passes the `struct  Graph` and the attribute list into the function `BFS` at `src/traversals/bfs.h`.
+* The function updates the attributes list and return nothing to the cython function.
+* The cython function then checks whether all the nodes are visited and return a `boolean` to the python function.
+* The python function then returns the `boolean` back to the user.
+* `True` or `False`
